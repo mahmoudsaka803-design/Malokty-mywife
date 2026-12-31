@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ملوكتي &amp; حمودي | 2027 ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0f0814;
+      --bg-mid: #1f0e29;
+      --gold: #f5d07a;
+      --rose: #ff7aa2;
+      --cream: #fff8ee;
+      --glass: rgba(255, 255, 255, 0.08);
+      --border: rgba(245, 208, 122, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top, #2d123a 0%, var(--bg-mid) 45%, var(--bg-dark) 100%);
+      color: var(--cream);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    #fireworks {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .screen {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      text-align: center;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* 1. شاشة الباسوورد */
+    .lock-card {
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 36px 24px;
+      max-width: 390px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .lock-icon {
+      font-size: 3rem;
+      margin-bottom: 12px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .lock-card h2 {
+      font-size: 1.65rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .lock-card p {
+      font-size: 0.98rem;
+      color: #f3e5f5;
+      margin-bottom: 22px;
+      line-height: 1.7;
+    }
+
+    .pass-input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.35);
+      color: #fff;
+      font-size: 1.25rem;
+      text-align: center;
+      letter-spacing: 6px;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .pass-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 15px rgba(245, 208, 122, 0.35);
+    }
+
+    .pass-error {
+      color: #ff6b81;
+      font-size: 0.9rem;
+      min-height: 22px;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: 999px;
+      border: none;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f5d07a, #e2a93b);
+      color: #241205;
+      box-shadow: 0 8px 25px rgba(245, 208, 122, 0.35);
+    }
+
+    .btn-rose {
+      background: linear-gradient(135deg, #ff7aa2, #e84376);
+      color: #fff;
+      box-shadow: 0 8px 25px rgba(255, 122, 162, 0.35);
+    }
+
+    /* 2. شاشة العد التنازلي */
+    .countdown-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 6vw, 3.3rem);
+      color: var(--gold);
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    .countdown-sub {
+      font-size: 1.1rem;
+      color: #fce4ec;
+      margin-bottom: 28px;
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(66px, 90px));
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .time-box {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 8px;
+      backdrop-filter: blur(10px);
+    }
+
+    .time-num {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .time-label {
+      font-size: 0.78rem;
+      color: #f3d6e4;
+      margin-top: 4px;
+    }
+
+    /* 3. شاشة الظرف والجواب */
+    .envelope-wrap {
+      max-width: 500px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .envelope-btn {
+      background: linear-gradient(145deg, #ffd1dc, #ffb3c6);
+      color: #4a1525;
+      border-radius: 22px;
+      padding: 36px 24px;
+      cursor: pointer;
+      box-shadow: 0 18px 45px rgba(255, 122, 162, 0.35);
+      border: 2px solid rgba(255, 255, 255, 0.6);
+      transition: transform 0.3s ease;
+    }
+
+    .envelope-btn:hover {
+      transform: translateY(-4px);
+    }
+
+    .envelope-icon {
+      font-size: 3.5rem;
+      margin-bottom: 10px;
+    }
+
+    .letter-card {
+      background: #fff9f0;
+      color: #2d1620;
+      border-radius: 24px;
+      padding: 30px 22px;
+      text-align: right;
+      line-height: 2;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+      border: 3px solid var(--gold);
+      margin-top: 16px;
+      animation: popIn 0.55s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92) translateY(15px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .letter-head {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #c2185b;
+      margin-bottom: 14px;
+      text-align: center;
+      border-bottom: 1px dashed rgba(194, 24, 91, 0.35);
+      padding-bottom: 10px;
+    }
+
+    .letter-body p {
+      margin-bottom: 12px;
+      font-size: 1.02rem;
+      font-weight: 600;
+    }
+
+    .letter-sign {
+      margin-top: 18px;
+      text-align: left;
+      font-weight: 800;
+      color: #c2185b;
+      font-size: 1.08rem;
+    }
+
+    /* 4. شاشة معرض الصور على حبل النور */
+    #screen-gallery {
+      justify-content: flex-start;
+      padding-top: 40px;
+      padding-bottom: 60px;
+    }
+
+    .gallery-title {
+      font-size: 1.9rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .gallery-sub {
+      color: #f8bbd0;
+      margin-bottom: 24px;
+      font-size: 0.98rem;
+    }
+
+    .wire-section {
+      position: relative;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 10px 40px;
+    }
+
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 28px 20px;
+      justify-items: center;
+      position: relative;
+    }
+
+    .polaroid {
+      background: #fffdfb;
+      color: #2c1621;
+      padding: 12px 12px 18px;
+      border-radius: 6px;
+      width: 100%;
+      max-width: 260px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+
+    .polaroid::before {
+      content: "";
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 22px;
+      background: linear-gradient(180deg, #e5c16d, #b88a2d);
+      border-radius: 4px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.4);
+    }
+
+    .polaroid:nth-child(odd) {
+      transform: rotate(-2deg);
+    }
+
+    .polaroid:nth-child(even) {
+      transform: rotate(2deg);
+    }
+
+    .polaroid:hover {
+      transform: scale(1.04) rotate(0deg);
+      z-index: 5;
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 3px;
+      display: block;
+      background: #eee;
+    }
+
+    .polaroid-caption {
+      margin-top: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #3a1828;
+      line-height: 1.5;
+    }
+
+    .footer-note {
+      margin-top: 40px;
+      padding: 20px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      max-width: 460px;
+      width: 100%;
+    }
+
+    .footer-note h3 {
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fireworks"></canvas>
+
+  <!-- 1. شاشة الباسوورد -->
+  <section id="screen-lock" class="screen">
+    <div class="lock-card">
+      <div class="lock-icon">👑</div>
+      <h2>مفاجأة خاصة جداً لملوكتي</h2>
+      <p>اكتبي الباسوورد عشان تفتحي هديتك من حمودي بمناسبة السنة الجديدة 2027 ✨</p>
+      <input id="pass-input" class="pass-input" type="password" inputmode="numeric" placeholder="•••" />
+      <div id="pass-error" class="pass-error"></div>
+      <button class="btn btn-gold" onclick="checkPass()">افتحي المفاجأة 💛</button>
+    </div>
+  </section>
+
+  <!-- 2. شاشة العد التنازلي -->
+  <section id="screen-countdown" class="screen hidden">
+    <h1 class="countdown-title">Counting Down to 2027</h1>
+    <p class="countdown-sub">كل سنة وإنتِ منورة حياتي يملوكتي ❤️</p>
+    <div class="timer-grid">
+      <div class="time-box"><div id="t-days" class="time-num">00</div><div class="time-label">يوم</div></div>
+      <div class="time-box"><div id="t-hours" class="time-num">00</div><div class="time-label">ساعة</div></div>
+      <div class="time-box"><div id="t-mins" class="time-num">00</div><div class="time-label">دقيقة</div></div>
+      <div class="time-box"><div id="t-secs" class="time-num">00</div><div class="time-label">ثانية</div></div>
+    </div>
+    <button class="btn btn-rose" onclick="showScreen('screen-letter')">افتحي الظرف دلوقتي 💌</button>
+  </section>
+
+  <!-- 3. شاشة الظرف والجواب -->
+  <section id="screen-letter" class="screen hidden">
+    <div class="envelope-wrap">
+      <div id="envelope-trigger" class="envelope-btn" onclick="openLetter()">
+        <div class="envelope-icon">💌</div>
+        <h2>دوسي هنا عشان تفتحي الجواب</h2>
+        <p style="margin-top:6px; font-weight:600;">من حمودي لملوكته 👑</p>
+      </div>
+
+      <div id="letter-content" class="letter-card hidden">
+        <div class="letter-head">بصي ياحتة احلي جربوعه ف حياتي كلها 😂♥️</div>
+        <div class="letter-body">
+          <p>عدت سنه كامله بحلوها ومرها تناحتها ورخماتها ولذاذتها برضه 😂♥️ بأذن الله السنه الجايه يعيوني تبقي خطيبتي رسمي ونبقا خارجين يوم راس السنه كدا وننزل ع التليفزيون🫣😂❣️</p>
+          <p>بحبك اوي يملوكتي ومهما حاولت اوصف واقول حبي ليكي دا قد اي يحياتي 🫂♥️</p>
+          <p>عالعموم مش عاوز اطول وارغي اكتر من كدا روحي استمتعي ب ذكرياتك انتي وحمودي 😂💋</p>
+          <p>عارف ان نفسك اطول اكتر من كدا بس انتي عارفه حبيبك تنح🫣😂😂</p>
+          <p>بحبك ي اجمل وارق واحلي بنوته ف الدنيا🫂❣️</p>
+        </div>
+        <div class="letter-sign">— حبيبك حمودي 👑❤️</div>
+        <div style="text-align:center; margin-top:24px;">
+          <button class="btn btn-gold" onclick="showScreen('screen-gallery')">يلا شوفي ذكرياتنا 📸✨</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. شاشة معرض الصور -->
+  <section id="screen-gallery" class="screen hidden">
+    <h2 class="gallery-title">ذكريات ملوكتي وحمودي ✨</h2>
+    <p class="gallery-sub">36 صورة وحكاية.. ولسه اللي جاي أحلى بإذن الله 💛</p>
+
+    <div class="wire-section">
+      <div id="polaroid-grid" class="polaroid-grid"></div>
+    </div>
+
+    <div class="footer-note">
+      <h3>Happy New Year 2027 🎉❤️</h3>
+      <p>ربنا يديمك نعمة في حياتي يا أحلى ملوكة في الدنيا.</p>
+    </div>
+  </section>
+
+  <script>
+    const PASS = "189";
+    const TARGET_DATE = new Date("2027-01-01T00:00:00+02:00").getTime();
+
+    const memories = [
+      { img: "https://i.postimg.cc/pXmZ5WvV/IMG-0928.jpg", text: "بحبك يملوكتي 💛👑" },
+      { img: "https://i.postimg.cc/YqTx152F/IMG-0929.jpg", text: "بحبك يست البنات كلهم ✨❤️" },
+      { img: "https://i.postimg.cc/rF79SByC/IMG-1864.jpg", text: "بحبك يحبيبة عُمري 🥹💍" },
+      { img: "https://i.postimg.cc/7Y5VJH4L/IMG-1865.jpg", text: "إنتِ أحلى حاجة حصلت في دنيتي ❤️" },
+      { img: "https://i.postimg.cc/jdBhzpq9/IMG-1875.jpg", text: "ضحكتك بترد فيّ الروح دايماً ✨" },
+      { img: "https://i.postimg.cc/Twx7nZ9Q/IMG-8428.jpg", text: "وجودك جنبي بيخلّي كل حاجة أحلى 🥰" },
+      { img: "https://i.postimg.cc/50mPgnKQ/IMG-8522.jpg", text: "ملوكتي اللي مفيش زيها اتنين 👑💖" },
+      { img: "https://i.postimg.cc/pTB0Cqcn/IMG-8526.jpg", text: "قلبي اختارك إنتِ وبس ❤️‍🔥" },
+      { img: "https://i.postimg.cc/SsGZdD1m/IMG-8527.jpg", text: "يا أغلى من عيني وروحي 🫂♥️" },
+      { img: "https://i.postimg.cc/Kz59fJpL/IMG-8606.jpg", text: "كل لحظة معاكي بالدنيا كلها 🌍✨" },
+      { img: "https://i.postimg.cc/FFDWJCJS/IMG-8688.jpg", text: "أحلى جربوعة في حياتي 😂♥️" },
+      { img: "https://i.postimg.cc/XqHsSX0t/IMG-8690.jpg", text: "إنتِ الأمان والونس والضحكة الحلوة 🤍" },
+      { img: "https://i.postimg.cc/vTq0FDsB/IMG-8692.jpg", text: "ربنا يخليكي ليا طول العمر 🤲❤️" },
+      { img: "https://i.postimg.cc/44BLh2hh/IMG-8696.jpg", text: "يا قمر منور حياتي كلها 🌙✨" },
+      { img: "https://i.postimg.cc/HsN66JzY/IMG-8723.jpg", text: "معاكي عرفت يعني إيه حب بجد 🥰" },
+      { img: "https://i.postimg.cc/rFshGG1D/IMG-8724.jpg", text: "ضحكتك دي إدمان رسمي 😂❤️" },
+      { img: "https://i.postimg.cc/Dy0CQQrz/IMG-8727.jpg", text: "أجمل وأرق بنوتة في الدنيا 🫂❣️" },
+      { img: "https://i.postimg.cc/bNr600x2/IMG-8883.jpg", text: "بإذن الله خطيبتي في 2027 💍🫣" },
+      { img: "https://i.postimg.cc/RZnXyMpy/IMG-8886.jpg", text: "كل سنة وإنتِ في قلبي أكثر وأكثر ❤️" },
+      { img: "https://i.postimg.cc/P5829tV3/IMG-8887.jpg", text: "بحبك بتناحتك ورخامتك ولذاذتك 😂♥️" },
+      { img: "https://i.postimg.cc/8CQtVqqV/IMG-8904.jpg", text: "نور عيني وسند قلبي ✨💛" },
+      { img: "https://i.postimg.cc/L8ZNwH0S/IMG-8906.jpg", text: "أحلى ذكريات حياتي معاكي 📸" },
+      { img: "https://i.postimg.cc/jj0ZrGGY/IMG-8981.jpg", text: "ما أتحرمش منك أبداً يحياتي 🫂" },
+      { img: "https://i.postimg.cc/jj0ZrGBG/IMG-8982.jpg", text: "إنتِ وبس والباقي تفاصيل ❤️" },
+      { img: "https://i.postimg.cc/bvc3jKK8/IMG-8985.jpg", text: "عيونك بتنسيني كل تعب الدنيا 👀✨" },
+      { img: "https://i.postimg.cc/6QJYNDDd/IMG-8986.jpg", text: "دايماً ملوكتي وحبيبة حمودي 👑" },
+      { img: "https://i.postimg.cc/hGWpqHH7/IMG-8988.jpg", text: "كل صورة وليها حكاية حلوة أوي 💛" },
+      { img: "https://i.postimg.cc/76q95SHm/IMG-9377.jpg", text: "يا ست الكل وتاج راسي 👑❤️" },
+      { img: "https://i.postimg.cc/hjKsXVDH/IMG-9382.jpg", text: "فرحة قلبي اللي مبتنتهيش 🥹✨" },
+      { img: "https://i.postimg.cc/TwQ9ghhx/IMG-9384.jpg", text: "سنة ورا سنة وهفضل أحبك أكتر 🤍" },
+      { img: "https://i.postimg.cc/k4wcKDD5/IMG-9394.jpg", text: "ربنا يجمعنا في بيت واحد قريب 🤲💍" },
+      { img: "https://i.postimg.cc/XqJg83yy/IMG-9530.jpg", text: "إنتِ رزقي الحلو في الدنيا دي 🍀❤️" },
+      { img: "https://i.postimg.cc/nrPGS54b/IMG-9534.jpg", text: "مكانتك في قلبي فوق أي كلام 🫂❣️" },
+      { img: "https://i.postimg.cc/05WnN6Lt/IMG-9535.jpg", text: "أحلى نصيب وأجمل صدفة ✨" },
+      { img: "https://i.postimg.cc/G37KpBZJ/IMG-9537.jpg", text: "سنة 2027 أحلى وإنتِ معايا 🎆❤️" },
+      { img: "https://i.postimg.cc/xjx5dkw0/IMG-9707.jpg", text: "بحبك يا عمري كله للأبد 💋👑" }
+    ];
+
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function checkPass() {
+      const val = document.getElementById('pass-input').value.trim();
+      const err = document.getElementById('pass-error');
+      if (val === PASS) {
+        err.textContent = "";
+        showScreen('screen-countdown');
+        startFireworks();
+      } else {
+        err.textContent = "الباسوورد غلط يا ملوكتي.. حاولي تاني 😉";
+      }
+    }
+
+    document.getElementById('pass-input').addEventListener('keypress', e => {
+      if (e.key === 'Enter') checkPass();
+    });
+
+    function openLetter() {
+      document.getElementById('envelope-trigger').classList.add('hidden');
+      document.getElementById('letter-content').classList.remove('hidden');
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById('polaroid-grid');
+      grid.innerHTML = memories.map(m => `
+        <div class="polaroid">
+          <img src="${m.img}" alt="ذكرياتنا" loading="lazy" />
+          <div class="polaroid-caption">${m.text}</div>
+        </div>
+      `).join('');
+    }
+    renderGallery();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = TARGET_DATE - now;
+      if (diff <= 0) {
+        document.getElementById('t-days').textContent = "00";
+        document.getElementById('t-hours').textContent = "00";
+        document.getElementById('t-mins').textContent = "00";
+        document.getElementById('t-secs').textContent = "00";
+        return;
+      }
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById('t-days').textContent = String(d).padStart(2, '0');
+      document.getElementById('t-hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('t-mins').textContent = String(m).padStart(2, '0');
+      document.getElementById('t-secs').textContent = String(s).padStart(2, '0');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // ألعاب نارية خفيفة في الخلفية
+    const canvas = document.getElementById('fireworks');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let fwStarted = false;
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function createBurst() {
+      const x = Math.random() * canvas.width;
+      const y = Math.random() * (canvas.height * 0.55);
+      const colors = ['#f5d07a', '#ff7aa2', '#ffffff', '#ffd166', '#c77dff'];
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      for (let i = 0; i < 28; i++) {
+        const angle = (Math.PI * 2 * i) / 28;
+        const speed = 1.5 + Math.random() * 2.5;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          color
+        });
+      }
+    }
+
+    function animateFW() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => p.alpha > 0.02);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.03;
+        p.alpha -= 0.015;
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(animateFW);
+    }
+
+    function startFireworks() {
+      if (fwStarted) return;
+      fwStarted = true;
+      createBurst();
+      setInterval(createBurst, 1800);
+      animateFW();
+    }
+  </script>
+</body>
+</html>
